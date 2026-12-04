@@ -1,0 +1,3 @@
+[functions.episode-download]
+verify_jwt = true
+
