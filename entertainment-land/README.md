@@ -8,7 +8,7 @@ Sitio estático con una biblioteca visual de 12 episodios de muestra.
 - La reproducción está desactivada.
 - Inicio de sesión, registro y activación de un código por cuenta están preparados para Supabase.
 - Las descargas privadas usan una función de Supabase que registra solicitudes y entrega enlaces firmados de corta duración.
-- El informe de descarga lo envía el usuario; la página no puede demostrar por sí sola que un archivo se guardó completo o que no se copió.
+- El informe de descarga lo envía el usuario; si marca un capítulo como completo, la cuenta ya no podrá solicitarlo otra vez. La página no puede demostrar por sí sola que un archivo se guardó completo o que no se copió.
 - No se han subido videos a GitHub. Usa únicamente videos propios o con licencia para distribuir.
 
 ## GitHub Pages
