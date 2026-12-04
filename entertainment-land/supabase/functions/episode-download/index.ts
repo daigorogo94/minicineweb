@@ -66,6 +66,9 @@ Deno.serve(async (req) => {
     const { data: code, error: codeError } = await admin.from("access_codes").select("code_hash").eq("redeemed_by", user.id).limit(1).maybeSingle();
     if (codeError) return json({ error: "No se pudo validar el acceso" }, 500);
     if (!code) return json({ error: "Activa tu código de acceso primero" }, 403);
+    const { data: prior, error: priorError } = await admin.from("download_events").select("id").eq("user_id", user.id).eq("episode_no", episode).eq("status", "completed").limit(1).maybeSingle();
+    if (priorError) return json({ error: "No se pudo consultar el historial" }, 500);
+    if (prior) return json({ error: "Este capítulo ya figura como descargado en la cuenta" }, 409);
     const { data: asset, error: assetError } = await admin.from("episode_assets").select("storage_path").eq("episode_no", episode).maybeSingle();
     if (assetError) return json({ error: "No se pudo consultar el capítulo" }, 500);
     if (!asset) return json({ error: "La descarga de este capítulo aún no está configurada" }, 404);
